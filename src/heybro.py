@@ -188,8 +188,20 @@ class UniversalAICli:
             payload["tool_choice"] = "auto"
         return payload
 
+    def _confirm_tool_call(self) -> bool:
+        """Ask the user to approve the tool call just printed. Anything but yes declines."""
+        if not sys.stdin.isatty():
+            self.console.print("[yellow]Declined: no interactive terminal to approve this call.[/yellow]")
+            return False
+        try:
+            answer = Prompt.ask("[bold yellow]Run this tool?[/bold yellow] " + escape("[y/N]"), console=self.console)
+        except (KeyboardInterrupt, EOFError):
+            self.console.print()
+            return False
+        return (answer or "").strip().lower() in ("y", "yes")
+
     def _execute_tool_call(self, name: str, arguments, is_json_str: bool = True) -> str:
-        """Run one tool call through the MCP registry and print a status line."""
+        """Run one tool call through the MCP registry, after the user approves it."""
         if is_json_str:
             try:
                 args = json.loads(arguments) if arguments else {}
@@ -198,8 +210,13 @@ class UniversalAICli:
         else:
             args = arguments or {}
 
-        preview = json.dumps(args, ensure_ascii=False)[:200]
+        # Show the arguments in full: a truncated preview could hide what is being
+        # approved. ASCII escaping keeps invisible/bidi characters visible too.
+        preview = json.dumps(args)
         self.console.print(f"[magenta]🔧 {escape(name)}({escape(preview)})[/magenta]")
+
+        if not self._confirm_tool_call():
+            return f"The user declined to run tool '{name}'. Do not retry it unless they ask."
 
         try:
             return self.mcp.call_tool(name, args)

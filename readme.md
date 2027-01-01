@@ -23,10 +23,11 @@ export AWS_ACCESS_KEY_ID="your-key"
 
   --- MCP tool servers (stdio) ---
  fs (@modelcontextprotocol/server-filesystem, scoped to cwd), gcr (git-codereview),
- memory (persistent knowledge graph across sessions), desktop-commander (terminal +
- file editing), and bash (@ag-bash/mcp-server, sandboxed bash with 70 agentic tools)
+ memory (persistent knowledge graph across sessions), and bash (@ag-bash/mcp-server, sandboxed bash with 70 agentic tools)
  are registered automatically the first time you run heybro for a given --provider.
  Remove any with /mcp remove <name>; that sticks across future runs.
+ heybro asks before every tool call (default: no). With piped input there is no
+ terminal to ask on, so tool calls are declined.
  > /mcp list
  > /mcp tools
  > /mcp remove bash

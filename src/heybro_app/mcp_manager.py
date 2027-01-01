@@ -64,11 +64,6 @@ class MCPManager:
                 "args": ["-y", "git-codereview"],
                 "env": {},
             },
-            "desktop-commander": {
-                "command": "npx",
-                "args": ["-y", "@wonderwhy-er/desktop-commander@latest"],
-                "env": {},
-            },
             "memory": {
                 "command": "npx",
                 "args": ["-y", "@modelcontextprotocol/server-memory"],
