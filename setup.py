@@ -24,7 +24,7 @@ CORE_DEPENDENCIES = [
     'requests>=2.25.0',
     'colorama>=0.4.4',
     'packaging>=21.0',
-    'mcp>=0.9.0',
+    'mcp>=2.0.0',
 ]
 
 # Development dependencies
@@ -75,7 +75,7 @@ setup(
     zip_safe=False,
     
     # Dependencies
-    python_requires='>=3.8',
+    python_requires='>=3.10',
     install_requires=CORE_DEPENDENCIES,
     extras_require={
         'dev': DEV_DEPENDENCIES,
@@ -99,8 +99,6 @@ setup(
         'License :: OSI Approved :: MIT License',
         'Operating System :: OS Independent',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.8',
-        'Programming Language :: Python :: 3.9',
         'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
